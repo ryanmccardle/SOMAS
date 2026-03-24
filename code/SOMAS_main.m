@@ -494,7 +494,7 @@ try % To catch any exception
 
         %Save the atonia index and write it in file
         t_atonia_index = cell2table(results_atonia_index,'VariableNames',v_ai);
-        f = [savepath '\' SV.filename(1:end-4) '_atonia_index.csv'];
+        f = [savepath filesep SV.filename(1:end-4) '_atonia_index.csv'];
         writetable(t_atonia_index,f);
 
         %-------------------------DNE calculation------------------------------
@@ -615,7 +615,7 @@ try % To catch any exception
 
         %Save the DNE
         t_DNE = cell2table(results_DNE,'VariableNames',v_dne);
-        f = [savepath '\' SV.filename(1:end-4) '_DNE.csv'];
+        f = [savepath filesep SV.filename(1:end-4) '_DNE.csv'];
         writetable(t_DNE,f);
 
         %------------------If selected, visualize the results------------------

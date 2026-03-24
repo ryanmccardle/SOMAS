@@ -209,7 +209,7 @@ t = table(LOFF,LON,TRT,TST,SPT,SO,SE,WASO,W_time,W_percSPT,...
 
 
 %% Write the parameters in file
-f = [savepath '\' filename(1:end-4) '_sleep_macrostructure.csv'];
+f = [savepath filesep filename(1:end-4) '_sleep_macrostructure.csv'];
 writetable(t,f);
 
 

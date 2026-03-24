@@ -702,19 +702,19 @@ str = {'PLMS/hr','PLMS_NR/hr','PLMS_R/hr','PLMW/hr',...
 
 t = array2table(results,'VariableNames',str);
 %Save the results in a csv file
-File = [savepath '\' SV.filename(1:end-4) '_LM_indices_WASM.csv'];
+File = [savepath filesep SV.filename(1:end-4) '_LM_indices_WASM.csv'];
 writetable(t, File);
 %Save the IMI
-File_h1 = [savepath '\' SV.filename(1:end-4) '-IMI.csv'];
+File_h1 = [savepath filesep SV.filename(1:end-4) '-IMI.csv'];
 a = [h1.BinEdges(1:end-1)'+h1.BinWidth/2 h1.Values'];
 t1= array2table(a,'VariableNames',{'Bin center [s]','Number of CLM'});
 writetable(t1,File_h1);
 %Save the IMI LOG
-File_h2 = [savepath '\' SV.filename(1:end-4) '-IMI_LOG.csv'];
+File_h2 = [savepath filesep SV.filename(1:end-4) '-IMI_LOG.csv'];
 b = [h2.BinEdges(1:end-1)'+h2.BinWidth/2 h2.Values'];
 t2= array2table(b,'VariableNames',{'Bin center [s]','Number of CLM'});
 writetable(t2,File_h2);
-FileRaw = [savepath '\' SV.filename(1:end-4) '_LM_raw.csv'];
+FileRaw = [savepath filesep SV.filename(1:end-4) '_LM_raw.csv'];
 
 %Modify the LM_table to make it readable and save it 
 LM_table_export = LM_table;
